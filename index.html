@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>イースター メキシコの場合 — 私の物語 | Maru 3C</title>
+<style>
+:root{
+  --bg:#f0f2f5;--card:#fff;--card2:#eef2f7;
+  --teal:#1a8a7a;--teal-l:rgba(26,138,122,0.10);--teal-m:rgba(26,138,122,0.22);
+  --gold:#f5a623;--navy:#0f3460;--navy-d:#1a1a2e;
+  --ink:#111;--ink2:#444;--border:rgba(0,0,0,0.09);
+  --green:#1a8a7a;--orange:#e07b20;--red:#c0392b;--pur:#6c3fc5;
+  --r:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{font-family:-apple-system,"Hiragino Sans","Meiryo","Noto Sans JP",sans-serif;
+  background:var(--bg);color:var(--ink);min-height:100vh;
+  padding-bottom:max(80px,calc(env(safe-area-inset-bottom,0px)+64px));
+  overflow-x:hidden;font-size:16px;}
+
+header{background:linear-gradient(135deg,#0d2b26 0%,#14403a 55%,#1a6058 100%);
+  padding:clamp(22px,5vw,38px) clamp(16px,4vw,28px) clamp(18px,4vw,30px);
+  text-align:center;position:relative;overflow:hidden;
+  box-shadow:0 4px 32px rgba(13,43,38,0.6);}
+header::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 20% 60%,rgba(26,138,122,0.25) 0%,transparent 65%),
+             radial-gradient(ellipse at 85% 20%,rgba(245,166,35,0.12) 0%,transparent 55%);}
+.hbadge{display:inline-block;font-size:.6rem;font-weight:800;letter-spacing:3px;
+  text-transform:uppercase;color:#7adbd0;background:rgba(26,138,122,0.2);
+  border:1px solid rgba(26,138,122,0.5);border-radius:20px;padding:4px 14px;margin-bottom:10px;
+  position:relative;z-index:1;}
+header h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  font-size:clamp(1.15rem,4vw,1.8rem);font-weight:700;color:#fff;margin-bottom:5px;
+  position:relative;z-index:1;line-height:1.4;}
+.hsub{font-size:.8rem;color:#7adbd0;margin-bottom:3px;position:relative;z-index:1;}
+.hes{font-size:.88rem;font-weight:700;color:var(--gold);position:relative;z-index:1;}
+.hdesc{margin-top:11px;font-size:.73rem;color:rgba(255,255,255,0.5);
+  max-width:400px;margin-left:auto;margin-right:auto;line-height:1.7;position:relative;z-index:1;}
+
+.pw{max-width:860px;margin:16px auto 0;padding:0 clamp(12px,4vw,20px);}
+.pt{height:4px;background:rgba(0,0,0,0.08);border-radius:99px;overflow:hidden;}
+.pf{height:100%;background:linear-gradient(90deg,var(--teal),#4ecdc4);
+  border-radius:99px;transition:width .5s cubic-bezier(.4,0,.2,1);width:0%;}
+.pl{display:flex;justify-content:space-between;font-size:.67rem;font-weight:700;color:#999;margin-top:5px;}
+
+.wrap{max-width:860px;margin:14px auto 0;padding:0 clamp(10px,3vw,16px);
+  display:flex;flex-direction:column;gap:18px;}
+
+.sc{background:var(--card);border-radius:var(--r);border:1px solid var(--border);
+  overflow:hidden;box-shadow:0 2px 18px rgba(0,0,0,0.07);
+  transition:box-shadow .25s,opacity .3s,transform .3s;}
+.sc.active{box-shadow:0 5px 32px rgba(26,138,122,0.18);}
+.sc.locked{opacity:.35;pointer-events:none;transform:scale(.985);}
+.sc.unlocking{animation:pop .45s cubic-bezier(.34,1.56,.64,1) forwards;}
+@keyframes pop{0%{opacity:.35;transform:scale(.97);}60%{opacity:1;transform:scale(1.02);}100%{opacity:1;transform:scale(1);}}
+.sc.done .prompt-wrap::after{
+  content:"✓";position:absolute;top:10px;right:12px;
+  width:26px;height:26px;background:var(--teal);color:#fff;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:900;
+  box-shadow:0 2px 10px rgba(26,138,122,.4);}
+
+/* PROMPT VISUAL */
+.prompt-wrap{position:relative;width:100%;height:168px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:#f8f4ee;border-bottom:1px solid var(--border);}
+.prompt-wrap::before{content:"";position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(26,138,122,0.06) 27px,rgba(26,138,122,0.06) 28px),
+    repeating-linear-gradient(90deg,transparent,transparent 27px,rgba(26,138,122,0.04) 27px,rgba(26,138,122,0.04) 28px);
+  pointer-events:none;}
+.prompt-inner{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;z-index:1;}
+.prompt-kanji{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  font-size:clamp(3.2rem,10vw,5rem);font-weight:700;color:var(--teal);line-height:1;
+  letter-spacing:.06em;opacity:0.88;}
+.prompt-es{font-size:.75rem;font-weight:800;letter-spacing:4px;text-transform:uppercase;
+  color:var(--teal);opacity:0.5;}
+.scene-num{position:absolute;top:10px;left:12px;font-size:.58rem;font-weight:900;color:#fff;
+  background:var(--teal);border-radius:20px;padding:3px 11px;letter-spacing:1px;z-index:2;}
+.prompt-bg-kanji{position:absolute;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  font-size:140px;font-weight:700;color:var(--teal);opacity:0.05;
+  line-height:1;user-select:none;pointer-events:none;right:-10px;bottom:-20px;z-index:0;}
+
+/* VOCAB */
+.vr{padding:9px clamp(12px,3vw,18px);display:flex;flex-wrap:wrap;gap:6px;
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg,var(--teal-l) 0%,transparent 100%);}
+.vlbl{width:100%;font-size:.58rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(26,138,122,.5);padding:2px 0 4px;}
+.vlbl+.vlbl,.vlbl~.vlbl{padding-top:6px;}
+.vc{display:inline-flex;flex-direction:column;align-items:center;
+  background:var(--teal-l);border:1px solid rgba(26,138,122,0.2);border-radius:10px;padding:5px 10px;gap:1px;}
+.vj{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  font-size:.85rem;font-weight:700;color:var(--teal);}
+.vj ruby rt{font-size:.46em;color:rgba(26,138,122,.5);font-family:-apple-system,sans-serif;font-weight:400;}
+.ve{font-size:.58rem;color:#888;font-weight:600;}
+
+/* PRODUCTION */
+.pa{padding:16px clamp(12px,3vw,20px) 20px;}
+.plbl{font-size:.66rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#aaa;margin-bottom:4px;}
+.phint{font-size:.72rem;color:#bbb;font-style:italic;margin-bottom:14px;line-height:1.5;}
+
+/* STEM */
+.stem-block{background:var(--teal-l);border:1.5px solid rgba(26,138,122,0.2);
+  border-radius:14px;padding:16px clamp(14px,3vw,20px);margin-bottom:14px;}
+.stem-note{font-size:.65rem;color:rgba(26,138,122,.6);font-style:italic;
+  margin-bottom:10px;line-height:1.5;padding-left:2px;}
+.stem-line{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  font-size:clamp(1rem,3vw,1.15rem);line-height:3.2;color:var(--ink);
+  display:flex;flex-wrap:wrap;align-items:center;gap:2px;}
+.stem-fixed{color:var(--ink2);}
+.stem-input{display:inline-flex;align-items:center;
+  border:none;border-bottom:2.5px solid var(--teal);background:transparent;outline:none;
+  font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  font-size:clamp(1rem,3vw,1.15rem);color:var(--teal);font-weight:700;
+  min-width:60px;width:auto;padding:2px 4px;text-align:center;
+  transition:border-color .2s,background .2s;-webkit-appearance:none;appearance:none;}
+.stem-input:focus{border-bottom-color:var(--orange);background:rgba(245,166,35,0.06);border-radius:3px 3px 0 0;}
+.stem-input.filled{border-bottom-color:var(--teal);}
+.stem-input::placeholder{color:rgba(26,138,122,0.35);font-weight:400;}
+
+/* ASSEMBLED */
+.assembled{display:none;margin-top:14px;padding:14px clamp(12px,3vw,18px);
+  background:linear-gradient(135deg,rgba(26,138,122,0.06),rgba(78,205,196,0.06));
+  border-radius:12px;border:1.5px solid rgba(26,138,122,0.2);}
+.assembled.on{display:block;animation:fadeIn .4s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.asm-label{font-size:.6rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+  color:var(--teal);margin-bottom:8px;opacity:0.7;}
+.asm-text{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  font-size:clamp(1rem,3vw,1.12rem);line-height:2.6;color:var(--ink);}
+.asm-text ruby rt{font-size:.46em;color:#888;font-family:-apple-system,sans-serif;}
+.asm-text .asm-fill{color:var(--teal);font-weight:700;}
+
+/* BUTTONS */
+.br{display:flex;gap:8px;margin-top:12px;}
+.bck{flex:1;background:var(--teal);color:#fff;border:none;border-radius:12px;
+  padding:13px 16px;font-size:.84rem;font-weight:800;cursor:pointer;
+  transition:opacity .15s,transform .1s;-webkit-appearance:none;appearance:none;}
+.bck:active{transform:scale(.97);}
+.bck:disabled{opacity:.32;cursor:not-allowed;}
+.bsk{background:transparent;color:#bbb;border:1.5px solid var(--border);
+  border-radius:12px;padding:13px 13px;font-size:.76rem;font-weight:700;
+  cursor:pointer;white-space:nowrap;-webkit-appearance:none;appearance:none;}
+
+/* MIRROR */
+.mr{display:none;margin-top:12px;border-radius:12px;overflow:hidden;
+  border:1.5px solid rgba(26,138,122,0.2);background:var(--card2);}
+.mr.on{display:block;animation:fadeIn .35s ease;}
+.mh{padding:8px 14px;background:linear-gradient(90deg,var(--teal-l),transparent);
+  border-bottom:1px solid rgba(26,138,122,0.12);
+  font-size:.58rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--teal);}
+.mb{padding:12px clamp(11px,3vw,16px);display:flex;flex-direction:column;gap:8px;}
+.ml{font-size:.58rem;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#bbb;}
+.mv{font-size:.84rem;line-height:1.7;color:var(--ink);}
+.mv.it{font-style:italic;color:var(--teal);}
+.mv.jp{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:.9rem;line-height:2.1;color:var(--teal);}
+.md{height:1px;background:rgba(26,138,122,.08);}
+.mq{font-size:.78rem;color:var(--orange);font-weight:700;padding:9px 12px;
+  background:rgba(245,166,35,.06);border-radius:8px;border-left:3px solid var(--gold);line-height:1.6;}
+.mok{font-size:.72rem;color:var(--green);font-weight:700;}
+
+.bn{width:100%;background:linear-gradient(135deg,#1a8a7a,#4ecdc4);color:#fff;
+  border:none;border-radius:12px;padding:13px;font-size:.85rem;font-weight:800;
+  cursor:pointer;margin-top:12px;display:none;transition:transform .1s;
+  -webkit-appearance:none;appearance:none;}
+.bn.on{display:block;}
+.bn:active{transform:scale(.98);}
+.breset{display:none;width:100%;background:transparent;color:var(--teal);
+  border:1.5px solid rgba(26,138,122,0.25);border-radius:12px;padding:11px;
+  font-size:.78rem;font-weight:700;cursor:pointer;margin-top:8px;
+  transition:background .15s;-webkit-appearance:none;appearance:none;}
+.breset.on{display:block;}
+.breset:active{background:var(--teal-l);}
+
+/* FINAL */
+.fc{background:linear-gradient(135deg,#0d2b26,#14403a,#1a6058);border-radius:var(--r);
+  padding:clamp(22px,5vw,38px) clamp(16px,4vw,26px);text-align:center;color:#fff;
+  display:none;box-shadow:0 8px 48px rgba(13,43,38,.5);}
+.fc.on{display:block;animation:fu .5s ease;}
+@keyframes fu{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.fb{display:inline-block;font-size:.58rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;
+  color:#7adbd0;background:rgba(26,138,122,.2);border:1px solid rgba(26,138,122,.45);
+  border-radius:20px;padding:4px 14px;margin-bottom:14px;}
+.fk{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  font-size:clamp(1.8rem,6vw,2.8rem);margin-bottom:6px;}
+.ft{font-size:.95rem;font-weight:700;color:var(--gold);margin-bottom:9px;}
+.fd{font-size:.8rem;color:rgba(255,255,255,.55);line-height:1.8;max-width:400px;margin:0 auto 20px;}
+.fs2{display:flex;justify-content:center;gap:clamp(18px,5vw,34px);margin-bottom:20px;}
+.fi{display:flex;flex-direction:column;align-items:center;gap:3px;}
+.fn{font-size:1.6rem;font-weight:900;color:#7adbd0;}
+.fl{font-size:.58rem;font-weight:700;color:rgba(255,255,255,.32);letter-spacing:1px;text-transform:uppercase;}
+.final-story{background:rgba(255,255,255,.06);border-radius:14px;
+  padding:18px 20px;margin-bottom:20px;text-align:left;border:1px solid rgba(255,255,255,.1);}
+.fs-title{font-size:.6rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+  color:#7adbd0;margin-bottom:12px;opacity:.8;}
+.final-story .stem-fixed{color:rgba(255,255,255,.9)!important;}
+.final-story .asm-fill{color:#7adbd0;font-weight:700;}
+.fs-line{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  font-size:.92rem;line-height:2.4;color:rgba(255,255,255,.9);margin-bottom:4px;}
+.oral-prompt{margin-top:18px;padding:16px 18px;background:rgba(255,255,255,.06);border-radius:14px;
+  border:1px solid rgba(255,255,255,.1);display:flex;align-items:flex-start;gap:14px;}
+.oral-icon{font-size:1.6rem;flex-shrink:0;margin-top:2px;}
+.oral-text{text-align:left;}
+.oral-title{font-size:.82rem;font-weight:800;color:#fff;margin-bottom:4px;}
+.oral-desc{font-size:.75rem;color:rgba(255,255,255,.5);line-height:1.6;}
+.handwriting-prompt{margin-top:14px;padding:16px 18px;background:rgba(255,255,255,.04);
+  border-radius:14px;border:1.5px dashed rgba(255,255,255,.15);text-align:left;}
+.hw-title{font-size:.82rem;font-weight:800;color:var(--gold);margin-bottom:8px;
+  display:flex;align-items:center;gap:8px;}
+.hw-steps{list-style:none;display:flex;flex-direction:column;gap:6px;padding:0;margin:0;}
+.hw-steps li{font-size:.75rem;color:rgba(255,255,255,.55);line-height:1.6;
+  padding-left:16px;position:relative;}
+.hw-steps li::before{content:"→";position:absolute;left:0;color:var(--gold);font-weight:700;}
+.hw-steps li strong{color:rgba(255,255,255,.85);font-weight:700;}
+.hw-note{margin-top:10px;padding:10px 14px;background:rgba(245,166,35,.08);border-radius:8px;
+  border-left:3px solid rgba(245,166,35,.4);font-size:.72rem;color:rgba(255,255,255,.45);
+  line-height:1.6;font-style:italic;}
+.brs{background:transparent;color:rgba(255,255,255,.42);border:1.5px solid rgba(255,255,255,.16);
+  border-radius:12px;padding:10px 20px;font-size:.75rem;font-weight:700;cursor:pointer;-webkit-appearance:none;}
+
+/* NAV */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:100;
+  background:rgba(13,43,38,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid rgba(255,255,255,.07);
+  padding:10px 16px max(10px,env(safe-area-inset-bottom,10px));
+  display:flex;align-items:center;justify-content:center;gap:7px;}
+.nd{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18);transition:all .2s;cursor:pointer;}
+.nd.ok{background:#7adbd0;}
+.nd.now{background:#fff;width:22px;border-radius:4px;}
+.nlb{font-size:.65rem;font-weight:700;color:rgba(255,255,255,.32);margin-left:9px;letter-spacing:1px;}
+
+@media(max-width:600px){.stem-line{font-size:.95rem;line-height:3;}
+  .stem-input{font-size:.95rem;min-width:50px;}
+  .prompt-wrap{height:148px;}.prompt-kanji{font-size:clamp(2.8rem,9vw,4rem);}}
+@media print{.nav{display:none!important;}body{padding:0!important;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hbadge">Método Maru 3C · 私の物語 · Cultura</div>
+  <h1><ruby>私<rt>わたし</rt></ruby>の<ruby>物語<rt>ものがたり</rt></ruby></h1>
+  <div class="hsub">わたしのくにのおまつり — イースターのテキストから</div>
+  <div class="hes">Ahora cuéntalo tú — las fiestas de tu país</div>
+  <div class="hdesc">Usa las estructuras del texto de Semana Santa para contar una celebración de tu propia cultura. La estructura ya está — solo añade tu historia.</div>
+</header>
+
+<div class="pw">
+  <div class="pt"><div class="pf" id="pf"></div></div>
+  <div class="pl"><span id="ptx">Escena 0 de 5</span><span id="ppc">0%</span></div>
+</div>
+
+<main class="wrap" id="main">
+
+<!-- ① -->
+<div class="sc active" id="c0">
+  <div class="prompt-wrap">
+    <div class="scene-num">①</div>
+    <div class="prompt-bg-kanji">祭</div>
+    <div class="prompt-inner">
+      <div class="prompt-kanji">あなたは？</div>
+      <div class="prompt-es">¿Y tú? — Una celebración importante</div>
+    </div>
+  </div>
+  <div class="vr">
+    <div class="vlbl">🌍 ¿En qué país / región?</div>
+    <div class="vc"><div class="vj">メキシコでは</div><div class="ve">en México</div></div>
+    <div class="vc"><div class="vj">〇〇では</div><div class="ve">en〇〇</div></div>
+    <div class="vc"><div class="vj">わたしの<ruby>国<rt>くに</rt></ruby>では</div><div class="ve">en mi país</div></div>
+    <div class="vc"><div class="vj">わたしの<ruby>地域<rt>ちいき</rt></ruby>では</div><div class="ve">en mi región</div></div>
+    <div class="vlbl">📅 ¿Cuándo?</div>
+    <div class="vc"><div class="vj"><ruby>4月<rt>しがつ</rt></ruby>ごろ</div><div class="ve">alrededor de abril</div></div>
+    <div class="vc"><div class="vj"><ruby>12月<rt>じゅうにがつ</rt></ruby>ごろ</div><div class="ve">alrededor de diciembre</div></div>
+    <div class="vc"><div class="vj"><ruby>夏<rt>なつ</rt></ruby>ごろ</div><div class="ve">alrededor del verano</div></div>
+    <div class="vc"><div class="vj">〇〇の<ruby>時期<rt>じき</rt></ruby>に</div><div class="ve">en la época de〇〇</div></div>
+    <div class="vlbl">🎉 ¿Qué celebración?</div>
+    <div class="vc"><div class="vj">イースター</div><div class="ve">Semana Santa/Pascua</div></div>
+    <div class="vc"><div class="vj">クリスマス</div><div class="ve">Navidad</div></div>
+    <div class="vc"><div class="vj">ラマダン</div><div class="ve">Ramadán</div></div>
+    <div class="vc"><div class="vj">お<ruby>祭<rt>まつ</rt></ruby>り</div><div class="ve">festival / fiesta</div></div>
+    <div class="vc"><div class="vj"><ruby>独立記念日<rt>どくりつきねんび</rt></ruby></div><div class="ve">Día de la Independencia</div></div>
+    <div class="vc"><div class="vj"><ruby>死者<rt>ししゃ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby></div><div class="ve">Día de Muertos</div></div>
+    <div class="vc"><div class="vj"><ruby>新年<rt>しんねん</rt></ruby></div><div class="ve">Año Nuevo</div></div>
+    <div class="vlbl">👥 ¿Quiénes participan?</div>
+    <div class="vc"><div class="vj"><ruby>若者<rt>わかもの</rt></ruby>たち</div><div class="ve">los jóvenes</div></div>
+    <div class="vc"><div class="vj">かぞく</div><div class="ve">la familia</div></div>
+    <div class="vc"><div class="vj">みんな</div><div class="ve">todos</div></div>
+    <div class="vc"><div class="vj"><ruby>子供<rt>こども</rt></ruby>たち</div><div class="ve">los niños</div></div>
+    <div class="vlbl">🎯 ¿Para qué / con qué propósito?</div>
+    <div class="vc"><div class="vj"><ruby>神様<rt>かみさま</rt></ruby>を<ruby>見<rt>み</rt></ruby>つける</div><div class="ve">encontrar a Dios</div></div>
+    <div class="vc"><div class="vj"><ruby>家族<rt>かぞく</rt></ruby>に<ruby>会<rt>あ</rt></ruby>う</div><div class="ve">ver a la familia</div></div>
+    <div class="vc"><div class="vj"><ruby>先祖<rt>せんぞ</rt></ruby>を<ruby>祀<rt>まつ</rt></ruby>る</div><div class="ve">honrar a los antepasados</div></div>
+    <div class="vc"><div class="vj"><ruby>感謝<rt>かんしゃ</rt></ruby>する</div><div class="ve">dar gracias</div></div>
+    <div class="vc"><div class="vj"><ruby>祝<rt>いわ</rt></ruby>う</div><div class="ve">celebrar</div></div>
+  </div>
+  <div class="pa">
+    <div class="plbl">✍ Tu versión</div>
+    <div class="phint">Piensa en una celebración importante de tu país o cultura. ¿Quiénes participan y para qué?</div>
+    <div class="stem-block">
+      <div class="stem-note">📌 Estructura del texto: 〇〇では〇〇ごろの〇〇の時期に、〇〇たちが〇〇するための〇〇に行くんだ。</div>
+      <div class="stem-line">
+        <input class="stem-input" id="s0_0" placeholder="わたしの国" maxlength="20" oninput="autoSize(this)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <span class="stem-fixed">では</span>
+        <input class="stem-input" id="s0_1" placeholder="12月" maxlength="12" oninput="autoSize(this)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <span class="stem-fixed">ごろの</span>
+        <input class="stem-input" id="s0_2" placeholder="クリスマス" maxlength="20" oninput="autoSize(this)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <span class="stem-fixed">の<ruby>時期<rt>じき</rt></ruby>に、</span>
+      </div>
+      <div class="stem-line">
+        <input class="stem-input" id="s0_3" placeholder="かぞく" maxlength="20" oninput="autoSize(this)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <span class="stem-fixed">が</span>
+        <input class="stem-input" id="s0_4" placeholder="いっしょに祝う" maxlength="24" oninput="autoSize(this)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <span class="stem-fixed">ために</span>
+        <input class="stem-input" id="s0_5" placeholder="どこか" maxlength="20" oninput="autoSize(this)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <span class="stem-fixed">に<ruby>行<rt>い</rt></ruby>くんだ。</span>
+      </div>
+    </div>
+    <div class="assembled" id="a0"><div class="asm-label">✦ Tu oración completa</div><div class="asm-text" id="at0"></div></div>
+    <div class="br">
+      <button class="bck" onclick="rev(0)">Ver mi oración completa →</button>
+      <button class="bsk" onclick="skip(0)">Saltar</button>
+    </div>
+    <div class="mr" id="m0"></div>
+    <button class="bn" id="n0" onclick="nxt(0)">Siguiente →</button>
+    <button class="breset" id="r0" onclick="resetCard(0)">↺ Intentar otra oración</button>
+  </div>
+</div>
+
+<!-- ② -->
+<div class="sc locked" id="c1">
+  <div class="prompt-wrap">
+    <div class="scene-num">②</div>
+    <div class="prompt-bg-kanji">行</div>
+    <div class="prompt-inner">
+      <div class="prompt-kanji">あなたは？</div>
+      <div class="prompt-es">¿Y tú? — Qué se hace</div>
+    </div>
+  </div>
+  <div class="vr">
+    <div class="vlbl">📍 ¿Dónde / durante cuánto tiempo?</div>
+    <div class="vc"><div class="vj">2<ruby>泊<rt>はく</rt></ruby>3<ruby>日<rt>にち</rt></ruby>で</div><div class="ve">en dos noches tres días</div></div>
+    <div class="vc"><div class="vj">1<ruby>日<rt>にち</rt></ruby>で</div><div class="ve">en un día</div></div>
+    <div class="vc"><div class="vj">1<ruby>週間<rt>しゅうかん</rt></ruby>で</div><div class="ve">en una semana</div></div>
+    <div class="vc"><div class="vj"><ruby>夜<rt>よる</rt></ruby>じゅう</div><div class="ve">toda la noche</div></div>
+    <div class="vc"><div class="vj"><ruby>教会<rt>きょうかい</rt></ruby>で</div><div class="ve">en la iglesia</div></div>
+    <div class="vc"><div class="vj"><ruby>家<rt>いえ</rt></ruby>で</div><div class="ve">en casa</div></div>
+    <div class="vc"><div class="vj"><ruby>広場<rt>ひろば</rt></ruby>で</div><div class="ve">en la plaza</div></div>
+    <div class="vlbl">🎭 ¿Qué actividad central?</div>
+    <div class="vc"><div class="vj"><ruby>再現<rt>さいげん</rt></ruby>する</div><div class="ve">recrear / representar</div></div>
+    <div class="vc"><div class="vj"><ruby>行進<rt>こうしん</rt></ruby>する</div><div class="ve">desfilar / marchar</div></div>
+    <div class="vc"><div class="vj"><ruby>祈<rt>いの</rt></ruby>りを<ruby>捧<rt>ささ</rt></ruby>げる</div><div class="ve">rezar / ofrecer oración</div></div>
+    <div class="vc"><div class="vj">ごちそうを<ruby>食<rt>た</rt></ruby>べる</div><div class="ve">comer una gran comida</div></div>
+    <div class="vc"><div class="vj"><ruby>歌<rt>うた</rt></ruby>う</div><div class="ve">cantar</div></div>
+    <div class="vc"><div class="vj"><ruby>踊<rt>おど</rt></ruby>る</div><div class="ve">bailar</div></div>
+    <div class="vc"><div class="vj"><ruby>花火<rt>はなび</rt></ruby>を<ruby>上<rt>あ</rt></ruby>げる</div><div class="ve">lanzar fuegos artificiales</div></div>
+    <div class="vc"><div class="vj"><ruby>伝統料理<rt>でんとうりょうり</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る</div><div class="ve">preparar comida tradicional</div></div>
+  </div>
+  <div class="pa">
+    <div class="plbl">✍ Tu versión</div>
+    <div class="phint">¿Dónde o durante cuánto tiempo? ¿Cuál es la actividad central de esa celebración?</div>
+    <div class="stem-block">
+      <div class="stem-note">📌 Estructura del texto: 〇〇で〇〇を再現するんだよね。</div>
+      <div class="stem-line">
+        <input class="stem-input" id="s1_0" placeholder="1日" maxlength="16" oninput="autoSize(this)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <span class="stem-fixed">で</span>
+        <input class="stem-input" id="s1_1" placeholder="教会" maxlength="20" oninput="autoSize(this)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <span class="stem-fixed">で</span>
+        <input class="stem-input" id="s1_2" placeholder="伝統的なセレモニー" maxlength="30" oninput="autoSize(this)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <span class="stem-fixed">をするんだよね。</span>
+      </div>
+    </div>
+    <div class="assembled" id="a1"><div class="asm-label">✦ Tu oración completa</div><div class="asm-text" id="at1"></div></div>
+    <div class="br">
+      <button class="bck" onclick="rev(1)">Ver mi oración completa →</button>
+      <button class="bsk" onclick="skip(1)">Saltar</button>
+    </div>
+    <div class="mr" id="m1"></div>
+    <button class="bn" id="n1" onclick="nxt(1)">Siguiente →</button>
+    <button class="breset" id="r1" onclick="resetCard(1)">↺ Intentar otra oración</button>
+  </div>
+</div>
+
+<!-- ③ -->
+<div class="sc locked" id="c2">
+  <div class="prompt-wrap">
+    <div class="scene-num">③</div>
+    <div class="prompt-bg-kanji">苦</div>
+    <div class="prompt-inner">
+      <div class="prompt-kanji">あなたは？</div>
+      <div class="prompt-es">¿Y tú? — Algo difícil o especial</div>
+    </div>
+  </div>
+  <div class="vr">
+    <div class="vlbl">🔥 Condición extrema (aunque〜)</div>
+    <div class="vc"><div class="vj"><ruby>地面<rt>じめん</rt></ruby>が<ruby>焼<rt>や</rt></ruby>けるほど<ruby>熱<rt>あつ</rt></ruby>くても</div><div class="ve">aunque el suelo queme de calor</div></div>
+    <div class="vc"><div class="vj">とても<ruby>寒<rt>さむ</rt></ruby>くても</div><div class="ve">aunque haga mucho frío</div></div>
+    <div class="vc"><div class="vj"><ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>っても</div><div class="ve">aunque llueva</div></div>
+    <div class="vc"><div class="vj">とても<ruby>疲<rt>つか</rt></ruby>れていても</div><div class="ve">aunque estén muy cansados</div></div>
+    <div class="vc"><div class="vj">むずかしくても</div><div class="ve">aunque sea difícil</div></div>
+    <div class="vlbl">🚶 Qué hacen igual (そのままの姿で〜)</div>
+    <div class="vc"><div class="vj">そのままの<ruby>姿<rt>すがた</rt></ruby>で</div><div class="ve">tal como están</div></div>
+    <div class="vc"><div class="vj"><ruby>裸足<rt>はだし</rt></ruby>で</div><div class="ve">descalzos</div></div>
+    <div class="vc"><div class="vj"><ruby>何時間<rt>なんじかん</rt></ruby>も</div><div class="ve">durante horas</div></div>
+    <div class="vc"><div class="vj">ずっと</div><div class="ve">sin parar / todo el tiempo</div></div>
+    <div class="vlbl">🏃 La acción que continúan</div>
+    <div class="vc"><div class="vj"><ruby>歩<rt>ある</rt></ruby>き<ruby>回<rt>まわ</rt></ruby>る</div><div class="ve">caminar / deambular</div></div>
+    <div class="vc"><div class="vj"><ruby>祈<rt>いの</rt></ruby>り<ruby>続<rt>つづ</rt></ruby>ける</div><div class="ve">seguir rezando</div></div>
+    <div class="vc"><div class="vj"><ruby>行進<rt>こうしん</rt></ruby>する</div><div class="ve">desfilar</div></div>
+    <div class="vc"><div class="vj"><ruby>踊<rt>おど</rt></ruby>り<ruby>続<rt>つづ</rt></ruby>ける</div><div class="ve">seguir bailando</div></div>
+    <div class="vc"><div class="vj"><ruby>断食<rt>だんじき</rt></ruby>する</div><div class="ve">ayunar</div></div>
+  </div>
+  <div class="pa">
+    <div class="plbl">✍ Tu versión</div>
+    <div class="phint">¿Hay algo difícil o especial que se hace en esa celebración? Aunque cueste trabajo, se hace igual.</div>
+    <div class="stem-block">
+      <div class="stem-note">📌 Estructura del texto: 〇〇ほど〇〇ても、そのままの姿で〇〇するんだよ。</div>
+      <div class="stem-line">
+        <input class="stem-input" id="s2_0" placeholder="とても寒く" maxlength="20" oninput="autoSize(this)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <span class="stem-fixed">ても、そのままの<ruby>姿<rt>すがた</rt></ruby>で</span>
+        <input class="stem-input" id="s2_1" placeholder="何時間も行進する" maxlength="30" oninput="autoSize(this)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <span class="stem-fixed">んだよ。</span>
+      </div>
+    </div>
+    <div class="assembled" id="a2"><div class="asm-label">✦ Tu oración completa</div><div class="asm-text" id="at2"></div></div>
+    <div class="br">
+      <button class="bck" onclick="rev(2)">Ver mi oración completa →</button>
+      <button class="bsk" onclick="skip(2)">Saltar</button>
+    </div>
+    <div class="mr" id="m2"></div>
+    <button class="bn" id="n2" onclick="nxt(2)">Siguiente →</button>
+    <button class="breset" id="r2" onclick="resetCard(2)">↺ Intentar otra oración</button>
+  </div>
+</div>
+
+<!-- ④ -->
+<div class="sc locked" id="c3">
+  <div class="prompt-wrap">
+    <div class="scene-num">④</div>
+    <div class="prompt-bg-kanji">心</div>
+    <div class="prompt-inner">
+      <div class="prompt-kanji">あなたは？</div>
+      <div class="prompt-es">¿Y tú? — Lo que significó para ti</div>
+    </div>
+  </div>
+  <div class="vr">
+    <div class="vlbl">😅 Cómo podría parecer desde afuera</div>
+    <div class="vc"><div class="vj"><ruby>罰<rt>ばつ</rt></ruby>みたいに<ruby>聞<rt>き</rt></ruby>こえる</div><div class="ve">sonar como un castigo</div></div>
+    <div class="vc"><div class="vj">たいへんそうに<ruby>見<rt>み</rt></ruby>える</div><div class="ve">parecer difícil / duro</div></div>
+    <div class="vc"><div class="vj">おかしく<ruby>聞<rt>き</rt></ruby>こえる</div><div class="ve">sonar extraño</div></div>
+    <div class="vc"><div class="vj">つまらなそう</div><div class="ve">parecer aburrido</div></div>
+    <div class="vlbl">📖 Contexto personal tuyo (けど、〇〇だった私には)</div>
+    <div class="vc"><div class="vj"><ruby>中学<rt>ちゅうがく</rt></ruby>の<ruby>頃<rt>ごろ</rt></ruby>の<ruby>反抗期<rt>はんこうき</rt></ruby>だった</div><div class="ve">en mi época de rebeldía en la secundaria</div></div>
+    <div class="vc"><div class="vj"><ruby>子供<rt>こども</rt></ruby>だった</div><div class="ve">cuando era niño/a</div></div>
+    <div class="vc"><div class="vj">とても<ruby>悲<rt>かな</rt></ruby>しかった</div><div class="ve">cuando estaba muy triste</div></div>
+    <div class="vc"><div class="vj">まだ<ruby>若<rt>わか</rt></ruby>かった</div><div class="ve">cuando era joven todavía</div></div>
+    <div class="vc"><div class="vj">はじめての<ruby>体験<rt>たいけん</rt></ruby>だった</div><div class="ve">cuando fue mi primera vez</div></div>
+    <div class="vlbl">💡 Lo que te dejó</div>
+    <div class="vc"><div class="vj">ガチでためになった</div><div class="ve">me sirvió de verdad</div></div>
+    <div class="vc"><div class="vj">とても<ruby>大切<rt>たいせつ</rt></ruby>だった</div><div class="ve">fue muy importante</div></div>
+    <div class="vc"><div class="vj">わすれられない</div><div class="ve">no puedo olvidarlo</div></div>
+    <div class="vc"><div class="vj"><ruby>感動<rt>かんどう</rt></ruby>した</div><div class="ve">me emocionó profundamente</div></div>
+    <div class="vc"><div class="vj"><ruby>楽<rt>たの</rt></ruby>しかった</div><div class="ve">fue muy divertido</div></div>
+    <div class="vc"><div class="vj"><ruby>気持<rt>きも</rt></ruby>ちが<ruby>変<rt>か</rt></ruby>わった</div><div class="ve">me cambió por dentro</div></div>
+  </div>
+  <div class="pa">
+    <div class="plbl">✍ Tu versión</div>
+    <div class="phint">¿Qué significó para ti esa celebración? Puede sonar a algo desde afuera, pero para ti fue...</div>
+    <div class="stem-block">
+      <div class="stem-note">📌 Estructura del texto: 〇〇みたいに聞こえるけど、〇〇だった私には、ガチでためになったんだ。</div>
+      <div class="stem-line">
+        <input class="stem-input" id="s3_0" placeholder="たいへんそう" maxlength="24" oninput="autoSize(this)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <span class="stem-fixed">に<ruby>聞<rt>き</rt></ruby>こえるけど、</span>
+      </div>
+      <div class="stem-line">
+        <input class="stem-input" id="s3_1" placeholder="子供だった" maxlength="24" oninput="autoSize(this)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <span class="stem-fixed"><ruby>私<rt>わたし</rt></ruby>には、</span>
+        <input class="stem-input" id="s3_2" placeholder="ガチでためになった" maxlength="30" oninput="autoSize(this)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <span class="stem-fixed">んだ。</span>
+      </div>
+    </div>
+    <div class="assembled" id="a3"><div class="asm-label">✦ Tu oración completa</div><div class="asm-text" id="at3"></div></div>
+    <div class="br">
+      <button class="bck" onclick="rev(3)">Ver mi oración completa →</button>
+      <button class="bsk" onclick="skip(3)">Saltar</button>
+    </div>
+    <div class="mr" id="m3"></div>
+    <button class="bn" id="n3" onclick="nxt(3)">Siguiente →</button>
+    <button class="breset" id="r3" onclick="resetCard(3)">↺ Intentar otra oración</button>
+  </div>
+</div>
+
+<!-- ⑤ -->
+<div class="sc locked" id="c4">
+  <div class="prompt-wrap">
+    <div class="scene-num">⑤</div>
+    <div class="prompt-bg-kanji">習</div>
+    <div class="prompt-inner">
+      <div class="prompt-kanji">あなたは？</div>
+      <div class="prompt-es">¿Y tú? — Una costumbre específica</div>
+    </div>
+  </div>
+  <div class="vr">
+    <div class="vlbl">📅 ¿En qué período / fecha?</div>
+    <div class="vc"><div class="vj">レントの<ruby>間<rt>あいだ</rt></ruby>は</div><div class="ve">durante la Cuaresma</div></div>
+    <div class="vc"><div class="vj">イースターの<ruby>間<rt>あいだ</rt></ruby>は</div><div class="ve">durante Semana Santa</div></div>
+    <div class="vc"><div class="vj">〇〇の<ruby>間<rt>あいだ</rt></ruby>は</div><div class="ve">durante〇〇</div></div>
+    <div class="vc"><div class="vj"><ruby>毎年<rt>まいとし</rt></ruby>〇〇に</div><div class="ve">cada año en〇〇</div></div>
+    <div class="vc"><div class="vj"><ruby>毎週<rt>まいしゅう</rt></ruby><ruby>金曜日<rt>きんようび</rt></ruby>に</div><div class="ve">todos los viernes</div></div>
+    <div class="vc"><div class="vj"><ruby>聖金曜日<rt>せいきんようび</rt></ruby>に</div><div class="ve">el Viernes Santo</div></div>
+    <div class="vlbl">🚫 ¿Qué se evita / deja de hacer? (たり〜たりする)</div>
+    <div class="vc"><div class="vj"><ruby>肉<rt>にく</rt></ruby>を<ruby>食<rt>た</rt></ruby>べない</div><div class="ve">no comer carne</div></div>
+    <div class="vc"><div class="vj"><ruby>ご飯<rt>はん</rt></ruby>を<ruby>抜<rt>ぬ</rt></ruby>く</div><div class="ve">saltarse una comida</div></div>
+    <div class="vc"><div class="vj"><ruby>お酒<rt>さけ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>まない</div><div class="ve">no beber alcohol</div></div>
+    <div class="vc"><div class="vj">テレビを<ruby>見<rt>み</rt></ruby>ない</div><div class="ve">no ver televisión</div></div>
+    <div class="vc"><div class="vj"><ruby>好<rt>す</rt></ruby>きなものを<ruby>我慢<rt>がまん</rt></ruby>する</div><div class="ve">privarse de lo que te gusta</div></div>
+    <div class="vlbl">✅ ¿Qué se hace en su lugar?</div>
+    <div class="vc"><div class="vj">ミサに<ruby>行<rt>い</rt></ruby>く</div><div class="ve">ir a misa</div></div>
+    <div class="vc"><div class="vj"><ruby>教会<rt>きょうかい</rt></ruby>へ<ruby>行<rt>い</rt></ruby>く</div><div class="ve">ir a la iglesia</div></div>
+    <div class="vc"><div class="vj"><ruby>家族<rt>かぞく</rt></ruby>と<ruby>過<rt>す</rt></ruby>ごす</div><div class="ve">pasar tiempo con la familia</div></div>
+    <div class="vc"><div class="vj"><ruby>祈<rt>いの</rt></ruby>る</div><div class="ve">rezar</div></div>
+  </div>
+  <div class="pa">
+    <div class="plbl">✍ Tu versión</div>
+    <div class="phint">¿Hay una costumbre específica en una fecha determinada? ¿Qué se hace o deja de hacer?</div>
+    <div class="stem-block">
+      <div class="stem-note">📌 Estructura del texto: 〇〇の間は〇〇に〇〇たり、〇〇たりするんだ。</div>
+      <div class="stem-line">
+        <input class="stem-input" id="s4_0" placeholder="レントの間" maxlength="20" oninput="autoSize(this)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <span class="stem-fixed">は</span>
+        <input class="stem-input" id="s4_1" placeholder="毎週金曜日" maxlength="20" oninput="autoSize(this)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <span class="stem-fixed">に</span>
+      </div>
+      <div class="stem-line">
+        <input class="stem-input" id="s4_2" placeholder="肉を食べなかったり" maxlength="30" oninput="autoSize(this)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <span class="stem-fixed">、</span>
+        <input class="stem-input" id="s4_3" placeholder="教会に行ったり" maxlength="30" oninput="autoSize(this)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <span class="stem-fixed">するんだ。</span>
+      </div>
+    </div>
+    <div class="assembled" id="a4"><div class="asm-label">✦ Tu oración completa</div><div class="asm-text" id="at4"></div></div>
+    <div class="br">
+      <button class="bck" onclick="rev(4)">Ver mi oración completa →</button>
+      <button class="bsk" onclick="skip(4)">Saltar</button>
+    </div>
+    <div class="mr" id="m4"></div>
+    <button class="bn" id="n4" onclick="fin()">Ver mi historia completa →</button>
+    <button class="breset" id="r4" onclick="resetCard(4)">↺ Intentar otra oración</button>
+  </div>
+</div>
+
+<!-- FINAL -->
+<div class="fc" id="fincard">
+  <div class="fb">私の物語 · わたしのくにのおまつり · 完了</div>
+  <div class="fk">よくできました！</div>
+  <div class="ft">Tu celebración en japonés</div>
+  <div class="fd">Acabas de contar una celebración de tu propia cultura en japonés coloquial auténtico. Las mismas estructuras del texto — ahora con tu historia.</div>
+  <div class="final-story" id="finalStory">
+    <div class="fs-title">📖 わたしのくにのおまつり — Tu historia</div>
+    <div id="finalLines"></div>
+  </div>
+  <div class="oral-prompt">
+    <div class="oral-icon">🗣</div>
+    <div class="oral-text">
+      <div class="oral-title">Léela en voz alta</div>
+      <div class="oral-desc">Lee tu historia completa tres veces. La primera despacio. La segunda a ritmo normal. La tercera con el ritmo coloquial del texto original — んだ, んだよね, けど.</div>
+    </div>
+  </div>
+  <div class="handwriting-prompt">
+    <div class="hw-title">✍ Cópiala a mano</div>
+    <ul class="hw-steps">
+      <li>Copia tu historia en un cuaderno en <strong>hiragana y kanji</strong> — sin furigana.</li>
+      <li>Debajo, escribe la <strong>traducción al español</strong> en tus propias palabras.</li>
+      <li>Compara tu historia con el texto original — ¿qué estructuras usaste tú y cuáles usó el autor?</li>
+    </ul>
+    <div class="hw-note">Puedes editar cualquier tarjeta con el botón ↺ antes de copiar.</div>
+  </div>
+  <div class="fs2" style="margin-top:20px;">
+    <div class="fi"><div class="fn" id="sw">—</div><div class="fl">escenas</div></div>
+    <div class="fi"><div class="fn" id="sc2">—</div><div class="fl">caracteres</div></div>
+  </div>
+  <button class="brs" onclick="reset()">↺ Volver a empezar</button>
+</div>
+
+</main>
+
+<div class="nav">
+  <div class="nd now" id="d0" onclick="goTo(0)"></div>
+  <div class="nd" id="d1" onclick="goTo(1)"></div>
+  <div class="nd" id="d2" onclick="goTo(2)"></div>
+  <div class="nd" id="d3" onclick="goTo(3)"></div>
+  <div class="nd" id="d4" onclick="goTo(4)"></div>
+  <div class="nlb" id="nlb">①/⑤</div>
+</div>
+
+<script>
+var N=5;
+var S={done:new Array(N).fill(false),skipped:new Array(N).fill(false)};
+
+var STEMS=[
+  [{t:'',id:'s0_0',ph:'わたしの国'},{t:'では'},{t:'',id:'s0_1',ph:'12月'},{t:'ごろの'},{t:'',id:'s0_2',ph:'クリスマス'},{t:'の時期に、'},{t:'',id:'s0_3',ph:'かぞく'},{t:'が'},{t:'',id:'s0_4',ph:'いっしょに祝う'},{t:'ために'},{t:'',id:'s0_5',ph:'どこか'},{t:'に行くんだ。'}],
+  [{t:'',id:'s1_0',ph:'1日'},{t:'で'},{t:'',id:'s1_1',ph:'教会'},{t:'で'},{t:'',id:'s1_2',ph:'伝統的なセレモニー'},{t:'をするんだよね。'}],
+  [{t:'',id:'s2_0',ph:'とても寒く'},{t:'ても、そのままの姿で'},{t:'',id:'s2_1',ph:'何時間も行進する'},{t:'んだよ。'}],
+  [{t:'',id:'s3_0',ph:'たいへんそう'},{t:'に聞こえるけど、'},{t:'',id:'s3_1',ph:'子供だった'},{t:'私には、'},{t:'',id:'s3_2',ph:'ガチでためになった'},{t:'んだ。'}],
+  [{t:'',id:'s4_0',ph:'レントの間'},{t:'は'},{t:'',id:'s4_1',ph:'毎週金曜日'},{t:'に'},{t:'',id:'s4_2',ph:'肉を食べなかったり'},{t:'、'},{t:'',id:'s4_3',ph:'教会に行ったり'},{t:'するんだ。'}],
+];
+
+function autoSize(el){
+  var v=el.value||el.placeholder||'';
+  var span=document.createElement('span');
+  span.style.cssText='position:absolute;visibility:hidden;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:'+getComputedStyle(el).fontSize+';font-weight:700;white-space:nowrap;padding:2px 4px;';
+  span.textContent=v;
+  document.body.appendChild(span);
+  el.style.width=Math.max(60,span.offsetWidth+16)+'px';
+  document.body.removeChild(span);
+  el.classList.toggle('filled',el.value.trim().length>0);
+}
+
+function getStemInputs(i){
+  return STEMS[i].filter(function(p){return p.id;}).map(function(p){return p.id;});
+}
+
+function buildAssembled(i){
+  var html='';
+  STEMS[i].forEach(function(p){
+    if(p.id){
+      var el=document.getElementById(p.id);
+      var val=el?(el.value.trim()||el.placeholder||'___'):'___';
+      html+='<span class="asm-fill">'+esc(val)+'</span>';
+    } else {
+      html+='<span class="stem-fixed">'+esc(p.t)+'</span>';
+    }
+  });
+  return html;
+}
+
+function getStemText(i){
+  var txt='';
+  STEMS[i].forEach(function(p){
+    if(p.id){var el=document.getElementById(p.id);txt+=el?(el.value.trim()||el.placeholder||'___'):'___';}
+    else{txt+=p.t;}
+  });
+  return txt;
+}
+
+function rev(i){
+  var ids=getStemInputs(i);
+  var anyFilled=ids.some(function(id){var el=document.getElementById(id);return el&&el.value.trim();});
+  if(!anyFilled){
+    ids.forEach(function(id){var el=document.getElementById(id);if(el&&!el.value.trim())el.style.borderBottomColor='var(--red)';});
+    setTimeout(function(){ids.forEach(function(id){var el=document.getElementById(id);if(el)el.style.borderBottomColor='';});},2000);
+    return;
+  }
+  var a=document.getElementById('a'+i),at=document.getElementById('at'+i);
+  at.innerHTML=buildAssembled(i);a.classList.add('on');
+  espejo(i,getStemText(i));
+  mostrar(i);
+}
+
+function skip(i){
+  S.skipped[i]=true;
+  document.getElementById('a'+i).classList.add('on');
+  document.getElementById('at'+i).innerHTML=buildAssembled(i);
+  mostrar(i);
+}
+
+function mostrar(i){
+  var n=document.getElementById('n'+i),r=document.getElementById('r'+i);
+  n.classList.add('on');r.classList.add('on');
+  document.getElementById('c'+i).querySelectorAll('.bck,.bsk').forEach(function(b){b.disabled=true;b.style.opacity='.32';});
+  S.done[i]=true;document.getElementById('c'+i).classList.add('done');upd();
+  setTimeout(function(){document.getElementById('a'+i).scrollIntoView({behavior:'smooth',block:'nearest'});},160);
+}
+
+function nxt(i){
+  if(i<N-1){
+    var nc=document.getElementById('c'+(i+1));
+    nc.classList.remove('locked');nc.classList.add('unlocking');
+    setTimeout(function(){nc.classList.remove('unlocking');nc.classList.add('active');},460);
+    for(var j=0;j<N;j++){var d=document.getElementById('d'+j);if(d){d.className='nd';if(S.done[j])d.classList.add('ok');}}
+    var nd=document.getElementById('d'+(i+1));if(nd)nd.classList.add('now');
+    document.getElementById('nlb').innerText=['②','③','④','⑤'][i]+'/⑤';
+    setTimeout(function(){nc.scrollIntoView({behavior:'smooth',block:'start'});},120);
+  }
+}
+
+function fin(){
+  var fc=document.getElementById('fincard');fc.classList.add('on');
+  var lines=document.getElementById('finalLines');lines.innerHTML='';
+  var count=0,chars=0;
+  for(var i=0;i<N;i++){
+    var txt=getStemText(i);
+    chars+=txt.replace(/\s/g,'').length;
+    if(!S.skipped[i])count++;
+    var div=document.createElement('div');div.className='fs-line';
+    div.innerHTML=buildAssembled(i);
+    lines.appendChild(div);
+  }
+  document.getElementById('sw').innerText=count;
+  document.getElementById('sc2').innerText=chars;
+  setTimeout(function(){fc.scrollIntoView({behavior:'smooth',block:'start'});},200);
+}
+
+function resetCard(i){
+  getStemInputs(i).forEach(function(id){var el=document.getElementById(id);if(el){el.value='';autoSize(el);}});
+  document.getElementById('a'+i).classList.remove('on');
+  var mm=document.getElementById('m'+i);if(mm){mm.innerHTML='';mm.classList.remove('on');}
+  var n=document.getElementById('n'+i),r=document.getElementById('r'+i);
+  n.classList.remove('on');r.classList.remove('on');
+  document.getElementById('c'+i).querySelectorAll('.bck,.bsk').forEach(function(b){b.disabled=false;b.style.opacity='';});
+  S.done[i]=false;S.skipped[i]=false;
+  document.getElementById('c'+i).classList.remove('done');upd();
+}
+
+function upd(){
+  var n=S.done.filter(Boolean).length,pct=Math.round(n/N*100);
+  document.getElementById('pf').style.width=pct+'%';
+  document.getElementById('ptx').innerText='Escena '+n+' de '+N;
+  document.getElementById('ppc').innerText=pct+'%';
+  for(var i=0;i<N;i++){var d=document.getElementById('d'+i);if(d){d.className='nd';if(S.done[i])d.classList.add('ok');}}
+}
+
+/* MIRROR */
+function espejo(i,txt){
+  var m=document.getElementById('m'+i);if(!m)return;
+  var prompts=[
+    'El alumno está describiendo una celebración importante de su país usando la estructura del texto de Semana Santa en México.',
+    'El alumno está describiendo qué actividad central se hace en esa celebración.',
+    'El alumno está describiendo algo difícil o especial que se hace en esa celebración usando ても.',
+    'El alumno está compartiendo lo que esa celebración significó para él/ella personalmente.',
+    'El alumno está describiendo una costumbre específica en una fecha determinada usando たり〜たりする.',
+  ];
+  var prompt=[
+    'Eres el espejo del Método Maru 3C para 私の物語 (testimonio personal coloquial, cultura propia).',
+    'El texto modelo usa: んだ, んだよね, んだよ, けど, ても — japonés coloquial auténtico.',
+    'Escena: '+prompts[i],
+    'El alumno escribió: '+txt,
+    'Responde SOLO en JSON puro:',
+    '{"traduccion":"traducción fiel al español de lo que escribió","puente":"la misma con mínimo ajuste natural hacia el estilo coloquial del texto — si ya está bien devuelve la misma","pregunta":"pregunta corta en japonés sobre su celebración, máx 12 palabras","valida":true_o_false}'
+  ].join('\n');
+  fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:400,
+      messages:[{role:'user',content:prompt}]})
+  }).then(function(r){return r.json();})
+  .then(function(d){
+    var raw=(d.content&&d.content[0]&&d.content[0].text)||'';
+    raw=raw.replace(/```json|```/g,'').trim();
+    var p;try{p=JSON.parse(raw);}catch(e){p=null;}
+    if(!p)return;
+    var o='<div class="mh">✦ Espejo</div><div class="mb">';
+    o+='<div class="ml">Lo que dijiste en español</div><div class="mv it">'+esc(p.traduccion)+'</div>';
+    if(p.puente&&p.puente.trim()!==txt.trim()){
+      o+='<div class="md"></div>';
+      o+='<div class="ml">Versión con estilo coloquial</div>';
+      o+='<div class="mv jp">'+esc(p.puente)+'</div>';
+    }
+    if(p.valida){o+='<div class="md"></div><div class="mok">✓ Tu japonés comunica bien.</div>';}
+    o+='<div class="md"></div><div class="mq">'+esc(p.pregunta)+'</div></div>';
+    m.innerHTML=o;m.classList.add('on');
+  }).catch(function(){});
+}
+
+function esc(s){if(!s)return'';return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function goTo(i){
+  if(!S.done[i]&&i>0&&!S.done[i-1])return;
+  document.getElementById('c'+i).scrollIntoView({behavior:'smooth',block:'start'});
+}
+function reset(){
+  for(var i=0;i<N;i++)resetCard(i);
+  document.getElementById('c0').classList.add('active');
+  for(var j=1;j<N;j++){var cj=document.getElementById('c'+j);if(cj)cj.classList.add('locked');}
+  document.getElementById('fincard').classList.remove('on');
+  upd();window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.querySelectorAll('.stem-input').forEach(function(el){autoSize(el);});
+upd();
+</script>
+</body>
+</html>
